@@ -6,7 +6,7 @@ description: Accessibility statement of the website wpaccessibility.org.
 nav_order: 6
 ---
 
-# Accessibility statement lalala
+# Accessibility statement lalalalalala
 
 For the website wpaccessibility.org and all its content we aim to meet the latest recommended version of the Web Content Accessibility Guidelines (WCAG) level AA: [WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/quickref/).
 
