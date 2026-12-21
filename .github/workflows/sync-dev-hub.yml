@@ -37,13 +37,14 @@ jobs:
           cp -R docs/testing/. sync-dev-hub/testing/
           cp -R docs/topics/. sync-dev-hub/topics/
          
-          find sync-dev-hub -type f -name '*.md' \
-            -exec sed -i 's|{{site.baseurl}}/assets|https://wpaccessibility.org/assets|g' {} +
-            -exec sed -i 's|{{site.baseurl}}/docs|https://developer.wordpress.org/accessibility|g' {} +
-            -exec sed -i 's|{{site.baseurl}}/disclaimer|https://developer.wordpress.org/accessibility|disclaimerg' {} +
-            -exec sed -i 's|{: .resource-h3}|' {} +
-            -exec sed -i 's|{: .lead}|' {} +
-            -exec sed -i 's|<video[^>]*data-youtube-id="[^"]*"[^>]*></video>||g' {} +
+          find sync-dev-hub -type f -name '*.md' -exec sed -i \
+            -e 's|{{site.baseurl}}/assets|https://wpaccessibility.org/assets|g' \
+            -e 's|{{site.baseurl}}/docs|https://developer.wordpress.org/accessibility|g' \
+            -e 's|{{site.baseurl}}/disclaimer|https://developer.wordpress.org/accessibility/disclaimer|g' \
+            -e 's|{: \.resource-h3}||g' \
+            -e 's|{: \.lead}||g' \
+            -e 's|<video[^>]*data-youtube-id="[^"]*"[^>]*></video>||g' \
+            {} +
 
       - name: Commit
         id: commit
