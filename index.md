@@ -17,7 +17,3 @@ Don't you know where to start? Check the [Reading guide]({{site.baseurl}}/docs/s
 
 Did we miss a topic? Did you find an error or have a great idea?  
 Please [share your thoughts]({{site.baseurl}}/docs/about/contact/).
-
-
-Did we miss a topic? Did you find an error or have a great idea?  
-Please [share your thoughts]({{site.baseurl}}/assets/dummy).

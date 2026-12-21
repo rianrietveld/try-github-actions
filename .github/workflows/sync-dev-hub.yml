@@ -47,7 +47,8 @@ jobs:
             -exec 's|<video[^>]*data-youtube-id="[^"]*"[^>]*></video>||g' \
             {} +
           
-          find sync-dev-hub -type f -name '*.md' -exec perl -0pi -e 's/\A---\r?\n.*?\r?\n---\r?\n?//s' {} +
+          find sync-dev-hub -type f -name '*.md' \
+            -exec perl -0pi -e 's/\A---\r?\n.*?\r?\n---\r?\n?//s' {} +
 
       - name: Commit
         id: commit
