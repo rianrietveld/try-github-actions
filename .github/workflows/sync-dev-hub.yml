@@ -1,0 +1,62 @@
+name: Sync directory on main push
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'          # only run when the source actually changes
+
+permissions:
+  contents: write                # push the branch
+  pull-requests: write           # open the PR
+
+jobs:
+  sync:
+    # stops the loop: the PR merge back into main must not re-trigger this
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Create work branch
+        id: branch
+        run: |
+          BRANCH="sync/dir-update-${GITHUB_RUN_NUMBER}"
+          git checkout -B "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Copy and modify content
+        run: |
+          mkdir -p sync-dev-hub
+          cp -R docs/. sync-dev-hub/
+
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes produced — skipping PR."
+          else
+            git commit -m "chore: sync target-dir from source-dir"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push branch
+        if: steps.commit.outputs.changed == 'true'
+        run: git push -u origin "${{ steps.branch.outputs.branch }}"
+
+      - name: Open PR
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --base main \
+            --head "${{ steps.branch.outputs.branch }}" \
+            --title "chore: sync target-dir from source-dir" \
+            --body "Automated update from commit ${{ github.sha }}."
