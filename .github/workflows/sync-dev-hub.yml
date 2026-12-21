@@ -36,8 +36,15 @@ jobs:
           cp -R docs/start/. sync-dev-hub/start/
           cp -R docs/testing/. sync-dev-hub/testing/
           cp -R docs/topics/. sync-dev-hub/topics/
-          cp -R docs/wp-a11y/. sync-dev-hub/wp-a11y/
-          sed -i 's|{{site.baseurl}}/assets|https://wpaccessibility\.org/assets|g' sync-dev-hub/*.md
+         
+          find sync-dev-hub -type f -name '*.md' \
+            -exec sed -i 's|{{site.baseurl}}/assets|https://wpaccessibility.org/assets|g' {} +
+            -exec sed -i 's|{{site.baseurl}}/docs|https://developer.wordpress.org/accessibility|g' {} +
+            -exec sed -i 's|{{site.baseurl}}/disclaimer|https://developer.wordpress.org/accessibility|disclaimerg' {} +
+            -exec sed -i 's|{: .resource-h3}|' {} +
+            -exec sed -i 's|{: .lead}|' {} +
+            -exec sed -i 's|<video[^>]*data-youtube-id="[^"]*"[^>]*></video>||g' {} +
+
       - name: Commit
         id: commit
         run: |
@@ -48,7 +55,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes produced — skipping PR."
           else
-            git commit -m "chore: sync target-dir from source-dir"
+            git commit -m "docs: sync dev hub accessibility docs from wpaccessibility.org"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -64,5 +71,5 @@ jobs:
           gh pr create \
             --base main \
             --head "${{ steps.branch.outputs.branch }}" \
-            --title "chore: sync docs from wp-accessibility.org" \
+            --title "docs: sync dev hub accessibility docs from wpaccessibility.org" \
             --body "Automated update from commit ${{ github.sha }}."
