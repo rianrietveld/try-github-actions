@@ -38,13 +38,13 @@ jobs:
           cp -R docs/testing/. sync-dev-hub/testing/
           cp -R docs/topics/. sync-dev-hub/topics/
          
-          find sync-dev-hub -type f -name '*.md' -exec sed -i \ 
-            -exec 's|{{site.baseurl}}/assets|https://wpaccessibility.org/assets|g' \
-            -exec 's|{{site.baseurl}}/docs|https://developer.wordpress.org/accessibility|g' \
-            -exec 's|{{site.baseurl}}/disclaimer|https://developer.wordpress.org/accessibility/disclaimer|g' \
-            -exec 's|{: \.resource-h3}||g' \
-            -exec 's|{: \.lead}||g' \
-            -exec 's|<video[^>]*data-youtube-id="[^"]*"[^>]*></video>||g' \
+          find sync-dev-hub -type f -name '*.md' -exec sed -i \
+            -e 's|{{site.baseurl}}/assets|https://wpaccessibility.org/assets|g' \
+            -e 's|{{site.baseurl}}/docs|https://developer.wordpress.org/accessibility|g' \
+            -e 's|{{site.baseurl}}/disclaimer|https://developer.wordpress.org/accessibility/disclaimer|g' \
+            -e 's|{: \.resource-h3}||g' \
+            -e 's|{: \.lead}||g' \
+            -e 's|<video[^>]*data-youtube-id="[^"]*"[^>]*></video>||g' \
             {} +
           
           find sync-dev-hub -type f -name '*.md' -exec perl -0pi -e 's/\A---\r?\n.*?\r?\n---\r?\n?//s' {} +
