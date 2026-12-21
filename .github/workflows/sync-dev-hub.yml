@@ -37,7 +37,7 @@ jobs:
           cp -R docs/testing/. sync-dev-hub/testing/
           cp -R docs/topics/. sync-dev-hub/topics/
           cp -R docs/wp-a11y/. sync-dev-hub/wp-a11y/
-          sed -i 's/{{site.baseurl}}\/assets/https:\/\/wpaccessibility.org\/assets/g' sync-dev-hub/*/*.md
+          sed -i 's,{{site.baseurl}}/assets,https://wpaccessibility.org/assets/g' sync-dev-hub/*.md
       - name: Commit
         id: commit
         run: |
