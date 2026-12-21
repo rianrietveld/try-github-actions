@@ -30,7 +30,12 @@ jobs:
       - name: Copy and modify content
         run: |
           mkdir -p sync-dev-hub
-          cp -R docs/. sync-dev-hub/
+          cp -R docs/accessibility-ready/. sync-dev-hub/accessibility-ready/
+          cp -R docs/disclaimer/. sync-dev-hub/disclaimer/
+          cp -R docs/start/. sync-dev-hub/start/
+          cp -R docs/testing/. sync-dev-hub/testing/
+          cp -R docs/topics/. sync-dev-hub/topics/
+          cp -R docs/wp-a11y/. sync-dev-hub/wp-a11y/
 
       - name: Commit
         id: commit
